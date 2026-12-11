@@ -65,7 +65,7 @@ jobs:
           # Sibling Pages sites on the same domain — not in this repo's dist/
           # so the file-based check above excludes them. Verify them live instead.
           for url in \
-            https://www.oimlsmart.org/vocab/ \
+            https://vocab.oimlsmart.org/vocab/ \
             https://www.oimlsmart.org/resolutions/ \
             https://www.oimlsmart.org/resolutions/en/ \
             https://www.oimlsmart.org/publications/ \

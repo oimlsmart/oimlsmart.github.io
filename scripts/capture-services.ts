@@ -384,7 +384,7 @@ const SHOTS: Shot[] = [
     service: 'vocab',
     caption: 'The eleven datasets: the VIML and VIM edition series with the current editions marked, and the curated Complete Vocabulary.',
     act: async (page) => {
-      await page.goto('https://www.oimlsmart.org/vocab/', { waitUntil: 'networkidle', timeout: 60000 })
+      await page.goto('https://vocab.oimlsmart.org/vocab/', { waitUntil: 'networkidle', timeout: 60000 })
       await page.waitForTimeout(3500)
     },
     expect: ['11 datasets', 'VIML', 'VIM', 'Complete Vocabulary', '7,451'],
@@ -394,7 +394,7 @@ const SHOTS: Shot[] = [
     service: 'vocab',
     caption: 'Search across every edition at once: "calibration" hits grouped per dataset, each with its concept number.',
     act: async (page) => {
-      await page.goto('https://www.oimlsmart.org/vocab/search', { waitUntil: 'networkidle', timeout: 60000 })
+      await page.goto('https://vocab.oimlsmart.org/vocab/search', { waitUntil: 'networkidle', timeout: 60000 })
       await page.waitForTimeout(3000)
       const box = page.locator('input').first()
       await box.fill('calibration')
@@ -408,7 +408,7 @@ const SHOTS: Shot[] = [
     service: 'vocab',
     caption: 'One concept, one URL: calibration hierarchy (VIM 2.40) with its definition, relations, edition series, languages, and canonical URI.',
     act: async (page) => {
-      await page.goto('https://www.oimlsmart.org/vocab/search', { waitUntil: 'networkidle', timeout: 60000 })
+      await page.goto('https://vocab.oimlsmart.org/vocab/search', { waitUntil: 'networkidle', timeout: 60000 })
       await page.waitForTimeout(3000)
       const box = page.locator('input').first()
       await box.fill('calibration')
@@ -424,7 +424,7 @@ const SHOTS: Shot[] = [
     service: 'vocab',
     caption: 'The graph view: the term relations drawn as a navigable graph.',
     act: async (page) => {
-      await page.goto('https://www.oimlsmart.org/vocab/graph', { waitUntil: 'networkidle', timeout: 60000 })
+      await page.goto('https://vocab.oimlsmart.org/vocab/graph', { waitUntil: 'networkidle', timeout: 60000 })
       await page.waitForTimeout(5000)
     },
     expect: [],

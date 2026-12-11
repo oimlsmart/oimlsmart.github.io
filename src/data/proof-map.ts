@@ -792,7 +792,7 @@ export const PROOF_MAP: readonly ProofPage[] = [
         id: 'services-vocab-service',
         says: 'the vocabulary service serves the metrology vocabulary as data',
         anchors: [
-          { kind: 'live', url: 'https://www.oimlsmart.org/vocab/', probe: 'Vocab' },
+          { kind: 'live', url: 'https://vocab.oimlsmart.org/vocab/', probe: 'Vocab' },
         ],
       },
     ],
