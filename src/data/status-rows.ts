@@ -82,7 +82,7 @@ export const STATUS_ROWS: readonly StatusProbeRow[] = [
   {
     id: 'vocab-surface',
     name: 'Vocabulary surface',
-    desc: 'The OIML Complete Vocabulary at www.oimlsmart.org/vocab/.',
+    desc: 'The OIML Complete Vocabulary at vocab.oimlsmart.org.',
     availability: '99.9% / 30d',
     latency: 'p95 ≤ 2 s',
   },
