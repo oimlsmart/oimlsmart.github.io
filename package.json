@@ -8,6 +8,7 @@
     "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
     "check:nav": "node scripts/check-nav.mjs",
+    "check:conformance": "node scripts/site-conformance-check.mjs --exclude-prefix /recs --exclude-prefix /vocab --exclude-prefix /publications --exclude-prefix /resolutions --exclude-prefix /certificates --exclude-prefix /studio --exclude-prefix /smi --exclude-prefix /sst --exclude-prefix /cnml --exclude-prefix /concepts-management",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
