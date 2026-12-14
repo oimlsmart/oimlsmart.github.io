@@ -32,14 +32,15 @@ export const FOOTER: FooterConfig = {
   ],
   hosts: HOST_REGISTRY.map(h => ({ label: h.label, href: h.url })),
   attribution: [
-    'A programme of the ',
-    { label: 'International Organization of Legal Metrology', href: PARTNERS.oiml, external: true },
-    ', delivered by ',
+    'An open source project of ',
     { label: 'Ribose', href: PARTNERS.ribose, external: true },
+    ' for the ',
+    { label: 'International Organization of Legal Metrology', href: PARTNERS.oiml, external: true },
   ],
   legal: [
     { label: 'Privacy', href: LEGAL.privacy },
     { label: 'Terms', href: LEGAL.terms },
+    { label: 'CC BY 4.0', href: 'https://creativecommons.org/licenses/by/4.0/', external: true },
   ],
-  copyright: 'Content © OIML · Code © Ribose',
+  copyright: `Content © ${new Date().getFullYear()} OIML · Code © ${new Date().getFullYear()} Ribose`,
 }

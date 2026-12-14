@@ -48,6 +48,9 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Site conformance gate
+        run: npm run check:conformance
+
       - name: Nav completeness gate
         run: npm run check:nav
 
