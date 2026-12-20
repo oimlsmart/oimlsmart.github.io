@@ -29,6 +29,27 @@ interface Props {
   description?: string
 }
 const { title, description } = Astro.props
+const structuredData = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://www.oimlsmart.org/#organization',
+      name: 'OIML SMART',
+      url: 'https://www.oimlsmart.org/',
+      logo: 'https://www.oimlsmart.org/smart-logo-light.svg',
+      description: 'Machine-readable legal-metrology standards, vocabularies and certificates from OIML SMART.',
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://www.oimlsmart.org/#website',
+      url: 'https://www.oimlsmart.org/',
+      name: 'OIML SMART',
+      description: description ?? title,
+      publisher: { '@id': 'https://www.oimlsmart.org/#organization' },
+    },
+  ],
+})
 ---
 
 <Shell title={title} description={description} brand={BRAND} nav={NAV_MODEL} services={SERVICES} footer={FOOTER} internal={{ href: '/pilot' }} aiAssistant={aiAssistant}>
@@ -36,5 +57,6 @@ const { title, description } = Astro.props
        every page through the shell's head slot; robots.txt keeps the
        crawl open so the de-index propagates. -->
   <meta slot="head" name="robots" content="noindex, nofollow" />
+  <script slot="head" type="application/ld+json" is:inline set:html={structuredData} />
   <slot />
 </Shell>
