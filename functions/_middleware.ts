@@ -1,0 +1,64 @@
+import {
+  parseRouteOrigins,
+  resolveEstateRoute,
+  upstreamUrlFor,
+} from "../src/lib/estate-router.ts";
+
+export interface EstateMiddlewareContext {
+  request: Request;
+  env?: Record<string, unknown>;
+  next: () => Promise<Response>;
+}
+
+/**
+ * Front-door path router for the static estate. Matched prefixes are
+ * proxied to the per-site Pages project (or the GitHub Pages origin
+ * while the migration warms); everything else falls through to the
+ * front-door assets.
+ */
+export async function onRequest(
+  context: EstateMiddlewareContext,
+): Promise<Response> {
+  const url = new URL(context.request.url);
+  const overrides = parseRouteOrigins(context.env?.ESTATE_ROUTE_ORIGINS);
+  const route = resolveEstateRoute(url.pathname, overrides);
+  if (!route) return context.next();
+
+  const method = context.request.method.toUpperCase();
+  const headers = new Headers(context.request.headers);
+  headers.delete("host");
+  const init: RequestInit = {
+    method,
+    headers,
+    redirect: "manual",
+  };
+  if (method !== "GET" && method !== "HEAD") {
+    init.body = context.request.body;
+  }
+
+  let upstream: Response;
+  try {
+    upstream = await fetch(upstreamUrlFor(url.pathname, url.search, route), init);
+  } catch {
+    return context.next();
+  }
+
+  const responseHeaders = new Headers(upstream.headers);
+  const location = responseHeaders.get("location");
+  if (location) {
+    try {
+      const target = new URL(location, route.origin);
+      responseHeaders.set(
+        "location",
+        `${target.pathname}${target.search}${target.hash}`,
+      );
+    } catch {
+      // Leave an unparseable Location untouched.
+    }
+  }
+  return new Response(upstream.body, {
+    status: upstream.status,
+    statusText: upstream.statusText,
+    headers: responseHeaders,
+  });
+}
