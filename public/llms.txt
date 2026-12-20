@@ -1,0 +1,23 @@
+# OIML SMART
+
+> OIML SMART publishes machine-readable legal-metrology standards: the VIM/VIML vocabulary registers, OIML-CS certificates and CNML post-quantum digital certificates, publications, resolutions, G 18 term-usage registry and executable Recommendations.
+
+## Machine-readable discovery
+
+- [API catalogue](https://www.oimlsmart.org/docs/api-catalogue/): endpoints across the estate
+- [API catalog well-known](https://www.oimlsmart.org/.well-known/api-catalog): RFC 9727 linkset
+- [Vocabulary API](https://vocab.oimlsmart.org/openapi.json): OpenAPI 3.1
+- [Vocabulary MCP](https://vocab.oimlsmart.org/mcp): agent tools
+- [Vocabulary Ask/search](https://vocab.oimlsmart.org/v1/search): semantic and keyword search
+- [DCAT catalog](https://vocab.oimlsmart.org/dcat): datasets and distributions
+- [PROV provenance](https://vocab.oimlsmart.org/prov): build provenance
+- [glossarist.org docs](https://www.glossarist.org/docs/): specifications, cookbooks, conformance matrix
+
+## Corpora
+
+- [VIM/VIML vocabulary](https://www.oimlsmart.org/vocab/): 16 registers, ~10.6k concepts
+- [Publications](https://www.oimlsmart.org/publications/): Relaton metadata and PDFs
+- [Certificates](https://www.oimlsmart.org/certificates/): OIML-CS certificate corpus
+- [Resolutions](https://www.oimlsmart.org/resolutions/): CIML and Conference resolutions
+- [G 18 term-usage registry](https://www.oimlsmart.org/concepts-management/)
+- [CNML](https://www.oimlsmart.org/cnml/): post-quantum certificate format and verifier

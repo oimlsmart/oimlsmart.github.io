@@ -1,0 +1,99 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://vocab.oimlsmart.org/v1",
+      "service-desc": [
+        {
+          "href": "https://vocab.oimlsmart.org/openapi.json",
+          "type": "application/vnd.oai.openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://vocab.oimlsmart.org/docs",
+          "type": "text/html"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://status.oimlsmart.org/"
+        }
+      ]
+    },
+    {
+      "anchor": "https://www.oimlsmart.org/publications/api/pub",
+      "service-desc": [
+        {
+          "href": "https://www.oimlsmart.org/publications/api/publications.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://www.oimlsmart.org/docs/api-catalogue/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://www.oimlsmart.org/certificates/api",
+      "service-desc": [
+        {
+          "href": "https://www.oimlsmart.org/certificates/api/certificates.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://www.oimlsmart.org/docs/api-catalogue/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://www.oimlsmart.org/resolutions/api",
+      "service-desc": [
+        {
+          "href": "https://www.oimlsmart.org/resolutions/api/resolutions.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://www.oimlsmart.org/docs/api-catalogue/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://www.oimlsmart.org/concepts-management/api",
+      "service-desc": [
+        {
+          "href": "https://www.oimlsmart.org/concepts-management/api/terms.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://www.oimlsmart.org/docs/api-catalogue/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://www.oimlsmart.org/cnml/.well-known/cnml",
+      "service-desc": [
+        {
+          "href": "https://www.oimlsmart.org/cnml/.well-known/cnml/capabilities.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://www.oimlsmart.org/cnml/docs/specifications/pqc-profile",
+          "type": "text/html"
+        }
+      ]
+    }
+  ]
+}
