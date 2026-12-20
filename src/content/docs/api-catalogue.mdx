@@ -5,6 +5,12 @@ description: 'Machine-readable endpoints across the OIML SMART estate: vocabular
 eyebrow: Developer surface
 ---
 
+## Discovery
+
+- `/.well-known/api-catalog` — RFC 9727 API catalog linkset (`application/linkset+json`)
+- `/llms.txt` — agent-readable index of the OIML SMART estate
+- `/.well-known/security.txt` — RFC 9116 security contact
+
 ## Vocabulary
 
 The vocabulary service at `vocab.oimlsmart.org` is the reference API surface:
