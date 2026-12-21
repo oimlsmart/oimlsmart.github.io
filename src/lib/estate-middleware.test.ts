@@ -23,6 +23,18 @@ describe("front-door middleware", () => {
     expect(next).not.toHaveBeenCalled();
   });
 
+  it("redirects legacy bulletin-data paths to the Bulletin platform", async () => {
+    const next = vi.fn(async () => new Response("front"));
+    const response = await onRequest({
+      request: new Request("https://oimlsmart.org/bulletin-data/issue.pdf"),
+      env: {},
+      next,
+    });
+    expect(response.status).toBe(301);
+    expect(response.headers.get("location")).toBe("https://bulletin.oimlsmart.org/");
+    expect(next).not.toHaveBeenCalled();
+  });
+
   it("falls through to the front door for unmatched paths", async () => {
     const fetchMock = vi.fn();
     globalThis.fetch = fetchMock as unknown as typeof fetch;
