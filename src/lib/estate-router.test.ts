@@ -20,7 +20,7 @@ describe("estate front-door router", () => {
 
   it("leaves front-door and non-estate paths to the front door", () => {
     expect(resolveEstateRoute("/")).toBeNull();
-    expect(resolveEstateRoute("/vocab/")).toBeNull();
+    expect(resolveEstateRoute("/unknown/")).toBeNull();
     expect(resolveEstateRoute("/publications-extra/x")).toBeNull();
     expect(prefixForPath("/about")).toBeNull();
   });
@@ -54,5 +54,21 @@ describe("estate front-door router", () => {
     expect(upstreamUrlFor("/publications/foo", "?q=bar&page=2", route!)).toBe(
       "https://oimlsmart.github.io/publications/foo?q=bar&page=2",
     );
+  });
+
+  it("strips the public prefix for root-mounted Pages projects", () => {
+    const route = resolveEstateRoute("/publications/foo", {
+      "/publications": "https://publications-ae1.pages.dev",
+    });
+    expect(route).not.toBeNull();
+    expect(upstreamUrlFor("/publications/foo", "?q=bar", route!)).toBe(
+      "https://publications-ae1.pages.dev/foo?q=bar",
+    );
+    expect(
+      upstreamUrlFor("/publications/", "", {
+        prefix: "/publications",
+        origin: "https://publications-ae1.pages.dev",
+      }),
+    ).toBe("https://publications-ae1.pages.dev/");
   });
 });
