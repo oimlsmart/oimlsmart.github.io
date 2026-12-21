@@ -1,6 +1,7 @@
 export const DEFAULT_ESTATE_ORIGIN = "https://oimlsmart.github.io";
 
 export const ESTATE_PREFIXES = [
+  "/vocab",
   "/recs",
   "/studio",
   "/smi",
@@ -71,5 +72,10 @@ export function upstreamUrlFor(
   search: string,
   route: EstateRoute,
 ): string {
-  return new URL(`${pathname}${search}`, route.origin).toString();
+  let upstreamPath = pathname;
+  if (route.origin.endsWith(".pages.dev")) {
+    const rest = pathname.slice(route.prefix.length);
+    upstreamPath = rest.startsWith("/") ? rest : `/${rest}`;
+  }
+  return new URL(`${upstreamPath}${search}`, route.origin).toString();
 }
