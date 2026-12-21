@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && pagefind --site dist",
+    "build": "astro build && pagefind --site dist && node scripts/build-release-manifest.mjs",
     "preview": "astro preview",
+    "release:manifest": "node scripts/build-release-manifest.mjs",
     "check:nav": "node scripts/check-nav.mjs",
     "check:conformance": "node scripts/site-conformance-check.mjs --exclude-prefix /recs --exclude-prefix /vocab --exclude-prefix /publications --exclude-prefix /resolutions --exclude-prefix /certificates --exclude-prefix /studio --exclude-prefix /smi --exclude-prefix /sst --exclude-prefix /cnml --exclude-prefix /concepts-management",
     "test": "vitest run",
