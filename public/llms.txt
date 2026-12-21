@@ -6,6 +6,7 @@
 
 - [API catalogue](https://www.oimlsmart.org/docs/api-catalogue/): endpoints across the estate
 - [API catalog well-known](https://www.oimlsmart.org/.well-known/api-catalog): RFC 9727 linkset
+- [Release manifest](https://www.oimlsmart.org/.well-known/release-manifest.json): published discovery artifacts with SHA-256 digests and CBOM links
 - [Vocabulary API](https://vocab.oimlsmart.org/openapi.json): OpenAPI 3.1
 - [Vocabulary MCP](https://vocab.oimlsmart.org/mcp): agent tools
 - [Vocabulary Ask/search](https://vocab.oimlsmart.org/v1/search): semantic and keyword search
