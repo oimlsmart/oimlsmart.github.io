@@ -20,6 +20,9 @@ export async function onRequest(
   context: EstateMiddlewareContext,
 ): Promise<Response> {
   const url = new URL(context.request.url);
+  if (url.pathname === "/bulletin-data" || url.pathname.startsWith("/bulletin-data/")) {
+    return Response.redirect("https://bulletin.oimlsmart.org/", 301);
+  }
   const overrides = parseRouteOrigins(context.env?.ESTATE_ROUTE_ORIGINS);
   const route = resolveEstateRoute(url.pathname, overrides);
   if (!route) return context.next();
