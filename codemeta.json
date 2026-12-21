@@ -1,0 +1,16 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "OIML SMART public front door and estate router",
+  "description": "The public OIML SMART site with the estate path router, API catalogue, llms.txt and security.txt.",
+  "version": "1.0.0",
+  "license": "https://spdx.org/licenses/MIT",
+  "codeRepository": "https://github.com/oimlsmart/oimlsmart.github.io",
+  "url": "https://www.oimlsmart.org/",
+  "author": {
+    "@type": "Organization",
+    "name": "OIML SMART"
+  },
+  "keywords": ["OIML", "OIML SMART", "legal metrology", "machine-readable standards"],
+  "programmingLanguage": ["Astro", "TypeScript"]
+}

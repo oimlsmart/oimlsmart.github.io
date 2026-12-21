@@ -1,0 +1,29 @@
+{
+  "schema": "oiml-smart-accessibility-statement/1",
+  "site": "front-door",
+  "url": "https://www.oimlsmart.org/",
+  "standard": "WCAG 2.2 Level AA",
+  "conformance_status": "does_not_conform",
+  "assessment": {
+    "method": "Automated axe-core scan (Playwright) plus manual review",
+    "tool": "axe-core via @axe-core/playwright",
+    "tags": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
+    "date": "2026-12-21",
+    "report": "https://github.com/glossarist/docs/blob/main/notes/accessibility-audit-2026-12-21.md",
+    "pages_scanned": [
+      "/",
+      "/docs/api-catalogue/",
+      "/about/"
+    ],
+    "known_issues": [
+      {
+        "criterion": "1.4.3 Contrast (Minimum)",
+        "id": "color-contrast",
+        "nodes": 30,
+        "status": "open"
+      }
+    ],
+    "manual_audit": "pending"
+  },
+  "feedback": "https://www.oimlsmart.org/about/contact/"
+}
