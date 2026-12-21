@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use the OIML SMART public front door, please cite it using the metadata below."
+type: software
+title: "OIML SMART public front door and estate router"
+abstract: "The public OIML SMART site with the estate path router, API catalogue, llms.txt and security.txt."
+authors:
+  - name: "OIML SMART"
+version: 1.0.0
+repository-code: "https://github.com/oimlsmart/oimlsmart.github.io"
+url: "https://www.oimlsmart.org/"
+license: MIT
+keywords:
+  - OIML
+  - OIML SMART
+  - legal metrology
+  - machine-readable standards

@@ -26,12 +26,20 @@
         {
           "href": "https://www.oimlsmart.org/publications/api/publications.json",
           "type": "application/json"
+        },
+        {
+          "href": "https://www.oimlsmart.org/publications/openapi.json",
+          "type": "application/vnd.oai.openapi+json"
         }
       ],
       "service-doc": [
         {
           "href": "https://www.oimlsmart.org/docs/api-catalogue/",
           "type": "text/html"
+        },
+        {
+          "href": "https://www.oimlsmart.org/publications/llms.txt",
+          "type": "text/plain"
         }
       ]
     },
@@ -41,12 +49,20 @@
         {
           "href": "https://www.oimlsmart.org/certificates/api/certificates.json",
           "type": "application/json"
+        },
+        {
+          "href": "https://www.oimlsmart.org/certificates/openapi.json",
+          "type": "application/vnd.oai.openapi+json"
         }
       ],
       "service-doc": [
         {
           "href": "https://www.oimlsmart.org/docs/api-catalogue/",
           "type": "text/html"
+        },
+        {
+          "href": "https://www.oimlsmart.org/certificates/llms.txt",
+          "type": "text/plain"
         }
       ]
     },
@@ -56,12 +72,20 @@
         {
           "href": "https://www.oimlsmart.org/resolutions/api/resolutions.json",
           "type": "application/json"
+        },
+        {
+          "href": "https://www.oimlsmart.org/resolutions/openapi.json",
+          "type": "application/vnd.oai.openapi+json"
         }
       ],
       "service-doc": [
         {
           "href": "https://www.oimlsmart.org/docs/api-catalogue/",
           "type": "text/html"
+        },
+        {
+          "href": "https://www.oimlsmart.org/resolutions/llms.txt",
+          "type": "text/plain"
         }
       ]
     },
@@ -71,12 +95,20 @@
         {
           "href": "https://www.oimlsmart.org/concepts-management/api/terms.json",
           "type": "application/json"
+        },
+        {
+          "href": "https://www.oimlsmart.org/concepts-management/openapi.json",
+          "type": "application/vnd.oai.openapi+json"
         }
       ],
       "service-doc": [
         {
           "href": "https://www.oimlsmart.org/docs/api-catalogue/",
           "type": "text/html"
+        },
+        {
+          "href": "https://www.oimlsmart.org/concepts-management/llms.txt",
+          "type": "text/plain"
         }
       ]
     },
@@ -86,12 +118,28 @@
         {
           "href": "https://www.oimlsmart.org/cnml/.well-known/cnml/capabilities.json",
           "type": "application/json"
+        },
+        {
+          "href": "https://www.oimlsmart.org/cnml/.well-known/jwks.json",
+          "type": "application/jwk-set+json"
+        },
+        {
+          "href": "https://www.oimlsmart.org/cnml/.well-known/cnml/trust-status.json",
+          "type": "application/json"
+        },
+        {
+          "href": "https://www.oimlsmart.org/cnml/did.json",
+          "type": "application/did+json"
         }
       ],
       "service-doc": [
         {
           "href": "https://www.oimlsmart.org/cnml/docs/specifications/pqc-profile",
           "type": "text/html"
+        },
+        {
+          "href": "https://www.oimlsmart.org/cnml/llms.txt",
+          "type": "text/plain"
         }
       ]
     }
