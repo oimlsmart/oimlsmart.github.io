@@ -60,6 +60,12 @@ export async function onRequest(
   }
 
   const responseHeaders = new Headers(upstream.headers);
+  if (url.pathname.endsWith("/.well-known/mcp")) {
+    // A child site's extensionless MCP card may be served as
+    // application/octet-stream (Pages ignores _headers Content-Type); the
+    // discovery contract expects JSON.
+    responseHeaders.set("content-type", "application/json");
+  }
   const location = responseHeaders.get("location");
   if (location) {
     try {

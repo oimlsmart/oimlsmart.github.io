@@ -82,6 +82,21 @@ describe("front-door middleware", () => {
     expect(response.headers.get("location")).toBe("/cnml/new/");
   });
 
+  it("serves proxied MCP cards as JSON", async () => {
+    globalThis.fetch = vi.fn(async () =>
+      new Response("{}", {
+        status: 200,
+        headers: { "content-type": "application/octet-stream" },
+      }),
+    ) as unknown as typeof fetch;
+    const response = await onRequest({
+      request: new Request("https://www.oimlsmart.org/publications/.well-known/mcp"),
+      env: { ESTATE_ROUTE_ORIGINS: JSON.stringify({ "/publications": "https://publications.pages.dev" }) },
+      next: async () => new Response("unused"),
+    });
+    expect(response.headers.get("content-type")).toBe("application/json");
+  });
+
   it("falls back to the front door when the upstream fetch fails", async () => {
     globalThis.fetch = vi.fn(async () => {
       throw new Error("upstream unavailable");
