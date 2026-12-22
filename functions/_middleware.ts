@@ -23,6 +23,19 @@ export async function onRequest(
   if (url.pathname === "/bulletin-data" || url.pathname.startsWith("/bulletin-data/")) {
     return Response.redirect("https://bulletin.oimlsmart.org/", 301);
   }
+  if (url.pathname === "/.well-known/api-catalog") {
+    // Pages serves this extensionless file as application/octet-stream and
+    // ignores a Content-Type override in _headers; RFC 9727 requires
+    // application/linkset+json.
+    const response = await context.next();
+    const headers = new Headers(response.headers);
+    headers.set("content-type", "application/linkset+json");
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+    });
+  }
   const overrides = parseRouteOrigins(context.env?.ESTATE_ROUTE_ORIGINS);
   const route = resolveEstateRoute(url.pathname, overrides);
   if (!route) return context.next();

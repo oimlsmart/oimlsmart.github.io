@@ -35,6 +35,23 @@ describe("front-door middleware", () => {
     expect(next).not.toHaveBeenCalled();
   });
 
+  it("serves the API catalog with the RFC 9727 media type", async () => {
+    const next = vi.fn(async () =>
+      new Response('{"linkset":[]}', {
+        status: 200,
+        headers: { "content-type": "application/octet-stream" },
+      }),
+    );
+    const response = await onRequest({
+      request: new Request("https://www.oimlsmart.org/.well-known/api-catalog"),
+      env: {},
+      next,
+    });
+    expect(response.headers.get("content-type")).toBe("application/linkset+json");
+    expect(await response.text()).toBe('{"linkset":[]}');
+    expect(next).toHaveBeenCalled();
+  });
+
   it("falls through to the front door for unmatched paths", async () => {
     const fetchMock = vi.fn();
     globalThis.fetch = fetchMock as unknown as typeof fetch;
