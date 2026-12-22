@@ -8,7 +8,8 @@
 - [API catalog well-known](https://www.oimlsmart.org/.well-known/api-catalog): RFC 9727 linkset
 - [Release manifest](https://www.oimlsmart.org/.well-known/release-manifest.json): published discovery artifacts with SHA-256 digests and CBOM links
 - [Vocabulary API](https://vocab.oimlsmart.org/openapi.json): OpenAPI 3.1
-- [Vocabulary MCP](https://vocab.oimlsmart.org/mcp): agent tools
+- [Vocabulary MCP](https://vocab.oimlsmart.org/mcp): agent tools (includes `search_all` federated search)
+- [Federated search](https://vocab.oimlsmart.org/v1/search/all): search vocab, publications, certificates, resolutions and G 18 in one call
 - [Vocabulary Ask/search](https://vocab.oimlsmart.org/v1/search): semantic and keyword search
 - [DCAT catalog](https://vocab.oimlsmart.org/dcat): datasets and distributions
 - [PROV provenance](https://vocab.oimlsmart.org/prov): build provenance
@@ -22,3 +23,12 @@
 - [Resolutions](https://www.oimlsmart.org/resolutions/): CIML and Conference resolutions
 - [G 18 term-usage registry](https://www.oimlsmart.org/concepts-management/)
 - [CNML](https://www.oimlsmart.org/cnml/): post-quantum certificate format and verifier
+
+## Service APIs
+
+- [Publications API](https://publications.oimlsmart.org/v1/publications): D1 metadata, JSON-LD/Turtle/BibTeX/RIS, R2 PDFs (`/pdfs/*`, `/pdfs-manifest.json`) and MCP (`/mcp`)
+- [Certificates API](https://certificates.oimlsmart.org/v1/certificates): D1 certificates, R2 PDFs and MCP
+- [Resolutions API](https://resolutions.oimlsmart.org/v1/resolutions): resolutions and meetings, URN resolution at `/urn/<urn>`, editorial review and MCP
+- [G 18 registry API](https://g18.oimlsmart.org/v1/terms): terms/usage instances, consistency facets, editorial review queue and MCP
+- [CNML trust API](https://cnml-api.oimlsmart.org/healthz): KV-backed `/passport/<id>.json`, `/status/<id>.json`, transparency monitor `/transparency` and trust discovery
+- [Studio API](https://studio-api.oimlsmart.org/v1/models): models, validation, diff, authenticated drafts/review/publish and MCP

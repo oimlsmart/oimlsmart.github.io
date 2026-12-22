@@ -12,6 +12,10 @@
         {
           "href": "https://vocab.oimlsmart.org/docs",
           "type": "text/html"
+        },
+        {
+          "href": "https://www.oimlsmart.org/docs/api-catalogue/",
+          "type": "text/html"
         }
       ],
       "status": [
@@ -30,6 +34,10 @@
         {
           "href": "https://www.oimlsmart.org/publications/openapi.json",
           "type": "application/vnd.oai.openapi+json"
+        },
+        {
+          "href": "https://publications.oimlsmart.org/openapi.json",
+          "type": "application/vnd.oai.openapi+json"
         }
       ],
       "service-doc": [
@@ -40,6 +48,11 @@
         {
           "href": "https://www.oimlsmart.org/publications/llms.txt",
           "type": "text/plain"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://publications.oimlsmart.org/healthz"
         }
       ]
     },
@@ -76,6 +89,10 @@
         {
           "href": "https://www.oimlsmart.org/resolutions/openapi.json",
           "type": "application/vnd.oai.openapi+json"
+        },
+        {
+          "href": "https://resolutions.oimlsmart.org/openapi.json",
+          "type": "application/vnd.oai.openapi+json"
         }
       ],
       "service-doc": [
@@ -86,6 +103,11 @@
         {
           "href": "https://www.oimlsmart.org/resolutions/llms.txt",
           "type": "text/plain"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://resolutions.oimlsmart.org/healthz"
         }
       ]
     },
@@ -99,6 +121,10 @@
         {
           "href": "https://www.oimlsmart.org/concepts-management/openapi.json",
           "type": "application/vnd.oai.openapi+json"
+        },
+        {
+          "href": "https://g18.oimlsmart.org/openapi.json",
+          "type": "application/vnd.oai.openapi+json"
         }
       ],
       "service-doc": [
@@ -109,6 +135,11 @@
         {
           "href": "https://www.oimlsmart.org/concepts-management/llms.txt",
           "type": "text/plain"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://g18.oimlsmart.org/healthz"
         }
       ]
     },
@@ -140,6 +171,130 @@
         {
           "href": "https://www.oimlsmart.org/cnml/llms.txt",
           "type": "text/plain"
+        }
+      ]
+    },
+    {
+      "anchor": "https://vocab.oimlsmart.org/v1/search/all",
+      "service-desc": [
+        {
+          "href": "https://vocab.oimlsmart.org/openapi.json",
+          "type": "application/vnd.oai.openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://www.oimlsmart.org/docs/api-catalogue/",
+          "type": "text/html"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://vocab.oimlsmart.org/healthz"
+        }
+      ]
+    },
+    {
+      "anchor": "https://publications.oimlsmart.org/v1",
+      "service-desc": [
+        {
+          "href": "https://publications.oimlsmart.org/openapi.json",
+          "type": "application/vnd.oai.openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://www.oimlsmart.org/publications/llms.txt",
+          "type": "text/plain"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://publications.oimlsmart.org/healthz"
+        }
+      ]
+    },
+    {
+      "anchor": "https://resolutions.oimlsmart.org/v1",
+      "service-desc": [
+        {
+          "href": "https://resolutions.oimlsmart.org/openapi.json",
+          "type": "application/vnd.oai.openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://www.oimlsmart.org/resolutions/llms.txt",
+          "type": "text/plain"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://resolutions.oimlsmart.org/healthz"
+        }
+      ]
+    },
+    {
+      "anchor": "https://g18.oimlsmart.org/v1",
+      "service-desc": [
+        {
+          "href": "https://g18.oimlsmart.org/openapi.json",
+          "type": "application/vnd.oai.openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://www.oimlsmart.org/concepts-management/llms.txt",
+          "type": "text/plain"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://g18.oimlsmart.org/healthz"
+        }
+      ]
+    },
+    {
+      "anchor": "https://cnml-api.oimlsmart.org/api",
+      "service-desc": [
+        {
+          "href": "https://www.oimlsmart.org/cnml/.well-known/jwks.json",
+          "type": "application/jwk-set+json"
+        },
+        {
+          "href": "https://www.oimlsmart.org/cnml/.well-known/cnml/trust-status.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://www.oimlsmart.org/cnml/llms.txt",
+          "type": "text/plain"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://cnml-api.oimlsmart.org/healthz"
+        }
+      ]
+    },
+    {
+      "anchor": "https://studio-api.oimlsmart.org/v1",
+      "service-desc": [
+        {
+          "href": "https://studio-api.oimlsmart.org/openapi.json",
+          "type": "application/vnd.oai.openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://studio-api.oimlsmart.org/llms.txt",
+          "type": "text/plain"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://studio-api.oimlsmart.org/healthz"
         }
       ]
     }
