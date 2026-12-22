@@ -165,7 +165,7 @@
       ],
       "service-doc": [
         {
-          "href": "https://www.oimlsmart.org/cnml/docs/specifications/pqc-profile",
+          "href": "https://www.oimlsmart.org/cnml/docs/specifications/pqc-profile/",
           "type": "text/html"
         },
         {
@@ -257,6 +257,10 @@
     {
       "anchor": "https://cnml-api.oimlsmart.org/api",
       "service-desc": [
+        {
+          "href": "https://cnml-api.oimlsmart.org/openapi.json",
+          "type": "application/vnd.oai.openapi+json"
+        },
         {
           "href": "https://www.oimlsmart.org/cnml/.well-known/jwks.json",
           "type": "application/jwk-set+json"
