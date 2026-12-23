@@ -3,7 +3,7 @@ compatibility_date = "2024-12-01"
 pages_build_output_dir = "dist"
 
 [vars]
-ESTATE_ROUTE_ORIGINS = '{"/vocab":"https://vocab.oimlsmart.org","/recs":"https://recs-9i6.pages.dev","/studio":"https://studio-at0.pages.dev","/smi":"https://smi-dkg.pages.dev","/cnml":"https://cnml.pages.dev","/certificates":"https://certificates-3zu.pages.dev","/publications":"https://publications-ae1.pages.dev","/resolutions":"https://resolutions-evv.pages.dev","/concepts-management":"https://concepts-management.pages.dev","/specs":"https://specs-2a5.pages.dev","/sst":"https://sst-3uo.pages.dev","/branding":"https://branding-2i9.pages.dev"}'
+ESTATE_ROUTE_ORIGINS = '{"/vocab":"https://vocab.oimlsmart.org","/recs":"https://recs-9i6.pages.dev","/studio":"https://studio-at0.pages.dev","/smi":"https://smi-dkg.pages.dev","/cnml":"https://cnml.pages.dev","/certificates":"https://certificates-3zu.pages.dev","/publications":"https://publications.oimlsmart.org","/resolutions":"https://resolutions-evv.pages.dev","/concepts-management":"https://concepts-management.pages.dev","/specs":"https://specs-2a5.pages.dev","/sst":"https://sst-3uo.pages.dev","/branding":"https://branding-2i9.pages.dev"}'
 
 # KV namespace for user role lookups is intentionally not bound until a real
 # namespace exists (the placeholder broke Pages deploys). Create with:
