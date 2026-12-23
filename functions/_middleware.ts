@@ -70,9 +70,17 @@ export async function onRequest(
   if (location) {
     try {
       const target = new URL(location, route.origin);
+      let targetPath = target.pathname;
+      if (
+        route.origin.endsWith(".pages.dev") &&
+        targetPath !== route.prefix &&
+        !targetPath.startsWith(`${route.prefix}/`)
+      ) {
+        targetPath = `${route.prefix}${targetPath.startsWith("/") ? targetPath : `/${targetPath}`}`;
+      }
       responseHeaders.set(
         "location",
-        `${target.pathname}${target.search}${target.hash}`,
+        `${targetPath}${target.search}${target.hash}`,
       );
     } catch {
       // Leave an unparseable Location untouched.
