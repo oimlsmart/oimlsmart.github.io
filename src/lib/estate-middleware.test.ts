@@ -82,6 +82,22 @@ describe("front-door middleware", () => {
     expect(response.headers.get("location")).toBe("/cnml/new/");
   });
 
+  it("restores the route prefix on pages.dev redirects that omit it", async () => {
+    globalThis.fetch = vi.fn(async () =>
+      new Response(null, {
+        status: 308,
+        headers: { location: "https://studio-at0.pages.dev/view/" },
+      }),
+    ) as unknown as typeof fetch;
+    const response = await onRequest({
+      request: new Request("https://www.oimlsmart.org/studio/view"),
+      env: { ESTATE_ROUTE_ORIGINS: JSON.stringify({ "/studio": "https://studio-at0.pages.dev" }) },
+      next: async () => new Response("unused"),
+    });
+    expect(response.status).toBe(308);
+    expect(response.headers.get("location")).toBe("/studio/view/");
+  });
+
   it("serves proxied MCP cards as JSON", async () => {
     globalThis.fetch = vi.fn(async () =>
       new Response("{}", {
