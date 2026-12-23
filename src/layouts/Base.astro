@@ -52,10 +52,11 @@ const structuredData = JSON.stringify({
 })
 ---
 
-<Shell title={title} description={description} brand={BRAND} nav={NAV_MODEL} services={SERVICES} footer={FOOTER} internal={{ href: '/pilot' }} aiAssistant={aiAssistant}>
+<Shell title={title} description={description} brand={BRAND} nav={NAV_MODEL} services={SERVICES} footer={FOOTER} internal={{ href: '/pilot' }} aiAssistant={aiAssistant} externalFonts={false}>
   <!-- No OIML SMART site is indexed: the noindex rides the meta tag on
        every page through the shell's head slot; robots.txt keeps the
        crawl open so the de-index propagates. -->
+  <link rel="stylesheet" href="/fonts/fonts.css" slot="head" />
   <meta slot="head" name="robots" content="noindex, nofollow" />
   <script slot="head" type="application/ld+json" is:inline set:html={structuredData} />
   <slot />
