@@ -411,7 +411,7 @@ export const PROOF_MAP: readonly ProofPage[] = [
           { kind: 'live', url: 'https://www.w3.org/TR/odrl-model/', probe: 'ODRL' },
           {
             kind: 'live',
-            url: 'https://docs.internationaldataspaces.org/ids-knowledgebase/ids-ram-4/',
+            url: 'https://kb.internationaldataspaces.org/ids-knowledgebase/ids-ram-4/',
             skip: 'a JS-redirect shell into the IDS knowledgebase; resolution is asserted, the content is the knowledgebase’s own',
           },
         ],
@@ -655,7 +655,7 @@ export const PROOF_MAP: readonly ProofPage[] = [
         says: 'the SMART+ story: the live twin monitored against the Recommendation’s promises, roadmap-anchored throughout',
         anchors: [
           { kind: 'site', route: '/technologies/smart-twin', probe: 'SMART+' },
-          { kind: 'live', url: `${DEMO}/app/standards/r60/certificates/crt-acme-lc`, skip: GATED },
+          { kind: 'live', url: `${DEMO}/app/ia/certificates/crt-acme-lc`, skip: GATED },
         ],
       },
     ],
