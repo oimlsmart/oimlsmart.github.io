@@ -71,22 +71,16 @@ test.describe('the demo-link liveness smoke (TODO.promotion/08)', () => {
     await expect(page.getByTestId('front-door-register')).toBeVisible()
     await expect(page.getByTestId('front-door-verify')).toBeVisible()
 
-    // The sign-in cone (TODO.ia/01): the instance identity, the SSO
-    // button, and the persona strip — one card per kept persona, each
-    // entering the provider flow with the persona's login_hint. The
-    // one-click local cast never renders on an OIDC-configured instance
-    // (smart#378).
+    // The sign-in cone (TODO.ia/01): the instance identity and the SSO
+    // button. Per the 2026-10-13 ruling no persona card is offered
+    // pre-sign-in — the user menu's account chooser carries them after
+    // the SSO round-trip.
     await page.goto(`${DEMO}/app/login`)
     await expect(page.getByText('Sign in to OIML-CS SMART Platform (Demonstration)').first()).toBeVisible({
       timeout: 120_000,
     })
     await expect(page.getByTestId('sso-login')).toBeVisible({ timeout: 120_000 })
-    // The demo cast the walkthroughs name, as the persona strip's cards.
-    for (const persona of ['sso-persona-applicant', 'sso-persona-issuing-authority', 'sso-persona-test-laboratory']) {
-      await expect(page.getByTestId(persona), `the persona strip offers "${persona}"`).toBeVisible({
-        timeout: 120_000,
-      })
-    }
+    await expect(page.getByTestId('sso-banner')).toContainText('signs in through', { timeout: 120_000 })
 
     // The public faces the walkthroughs claim need no sign-in.
     await page.goto(`${DEMO}/app/register/`)
