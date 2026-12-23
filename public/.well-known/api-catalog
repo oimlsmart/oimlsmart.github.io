@@ -301,6 +301,38 @@
           "href": "https://studio-api.oimlsmart.org/healthz"
         }
       ]
+    },
+    {
+      "anchor": "https://www.ommisa.org/v1",
+      "service-desc": [
+        {
+          "href": "https://www.ommisa.org/benchmarks/latest.json",
+          "type": "application/json"
+        },
+        {
+          "href": "https://www.ommisa.org/benchmarks/history.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://www.ommisa.org/benchmarks/",
+          "type": "text/html"
+        },
+        {
+          "href": "https://www.ommisa.org/llms.txt",
+          "type": "text/plain"
+        },
+        {
+          "href": "https://www.ommisa.org/api/",
+          "type": "text/html"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://www.ommisa.org/health"
+        }
+      ]
     }
   ]
 }

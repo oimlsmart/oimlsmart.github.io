@@ -32,3 +32,4 @@
 - [G 18 registry API](https://g18.oimlsmart.org/v1/terms): terms/usage instances, consistency facets, editorial review queue and MCP
 - [CNML trust API](https://cnml-api.oimlsmart.org/healthz): KV-backed `/passport/<id>.json`, `/status/<id>.json`, transparency monitor `/transparency` and trust discovery
 - [Studio API](https://studio-api.oimlsmart.org/v1/models): models, validation, diff, authenticated drafts/review/publish and MCP
+- [Ommisa RAG & MCP](https://www.ommisa.org/llms.txt): citation-grounded legal-metrology Q&A, MCP (`https://mcp.ommisa.org/mcp`), and public benchmark receipts ([latest JSON](https://www.ommisa.org/benchmarks/latest.json), [history JSON](https://www.ommisa.org/benchmarks/history.json), [leaderboard](https://www.ommisa.org/benchmarks/))
