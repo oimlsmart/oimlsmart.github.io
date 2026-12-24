@@ -83,7 +83,19 @@ jobs:
         run: npx tsx scripts/check-proof-map.ts --live
 
       - name: Dated captures within their declared TTLs
-        run: npx tsx scripts/check-shot-freshness.ts
+        env:
+          # Refreshing the dated captures rides the same grantee-account
+          # round-trip as the demo-liveness walkthroughs: declared ⇒
+          # verified; undeclared ⇒ a loud skip (the capture scripts skip
+          # the signed-in legs too).
+          DEMO_SSO_EMAIL: ${{ secrets.DEMO_SSO_EMAIL }}
+          DEMO_SSO_PASSWORD: ${{ secrets.DEMO_SSO_PASSWORD }}
+        run: |
+          if [ -z "$DEMO_SSO_EMAIL" ] || [ -z "$DEMO_SSO_PASSWORD" ]; then
+            echo "::notice::Dated capture freshness SKIPPED — DEMO_SSO_EMAIL / DEMO_SSO_PASSWORD undeclared; the signed-in demo captures cannot be regenerated. Configure the repo secrets and run the capture scripts."
+            exit 0
+          fi
+          npx tsx scripts/check-shot-freshness.ts
 
   demo-liveness:
     runs-on: ubuntu-latest
